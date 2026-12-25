@@ -522,11 +522,11 @@ impl LuminaApp {
                 }
                 AppEvent::SpotifyPlaylistsLoaded(Ok(sp_pls)) => {
                     if !sp_pls.is_empty() {
-                        // Keep real YouTube Music playlists while replacing demo/old Spotify playlists
-                        self.playlists.retain(|p| p.youtube_id.is_some());
+                        self.playlists.retain(|p| p.spotify_id.is_none() && !p.id.starts_with("pl-"));
                         let mut merged = sp_pls;
                         merged.append(&mut self.playlists);
                         self.playlists = merged;
+                        self.persist_library();
                         self.set_toast("Synced Spotify playlists");
                     }
                 }
@@ -579,9 +579,9 @@ impl LuminaApp {
                 }
                 AppEvent::YouTubePlaylistsLoaded(Ok(yt_pls)) => {
                     if !yt_pls.is_empty() {
-                        // Keep real Spotify playlists while replacing demo/old YT playlists
-                        self.playlists.retain(|p| p.spotify_id.is_some());
+                        self.playlists.retain(|p| p.youtube_id.is_none() && !p.id.starts_with("pl-"));
                         self.playlists.extend(yt_pls);
+                        self.persist_library();
                         self.set_toast("Synced YouTube Music playlists");
                     }
                 }
@@ -1591,8 +1591,16 @@ impl LuminaApp {
                     .color(TEXT_PRIMARY),
             );
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if self.spotify_connected() && subtle_glass_button(ui, "Refresh", false).clicked() {
-                    self.sync_spotify_library();
+                if (self.spotify_connected() || self.google_connected())
+                    && subtle_glass_button(ui, "Refresh", false).clicked()
+                {
+                    if self.spotify_connected() {
+                        self.sync_spotify_library();
+                    }
+                    if self.google_connected() {
+                        self.sync_youtube_library();
+                    }
+                    self.set_toast("Syncing playlists...");
                 }
                 if subtle_glass_button(ui, "+ New", true).clicked()
                     && !self.new_playlist_name.trim().is_empty()
@@ -1675,8 +1683,16 @@ impl LuminaApp {
                     .color(TEXT_PRIMARY),
             );
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if self.spotify_connected() && subtle_glass_button(ui, "Sync", false).clicked() {
-                    self.sync_spotify_library();
+                if (self.spotify_connected() || self.google_connected())
+                    && subtle_glass_button(ui, "Sync", false).clicked()
+                {
+                    if self.spotify_connected() {
+                        self.sync_spotify_library();
+                    }
+                    if self.google_connected() {
+                        self.sync_youtube_library();
+                    }
+                    self.set_toast("Syncing favorites...");
                 }
             });
         });
