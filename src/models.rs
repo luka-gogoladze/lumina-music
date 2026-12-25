@@ -135,7 +135,6 @@ pub enum AppEvent {
         result: Result<Vec<Track>, String>,
     },
     SpotifyLikedLoaded(Result<Vec<Track>, String>),
-    SpotifyPublicPlaylistImported(Result<Playlist, String>),
     GoogleConnected(Result<GoogleTokenBundle, String>),
     YouTubePlaylistsLoaded(Result<Vec<Playlist>, String>),
     YouTubePlaylistTracksLoaded {

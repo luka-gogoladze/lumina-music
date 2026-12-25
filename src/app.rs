@@ -80,8 +80,6 @@ pub struct LuminaApp {
 
     // Inputs / notifications
     new_playlist_name: String,
-    import_playlist_url: String,
-    importing_playlist: bool,
     toast_msg: Option<(String, Instant)>,
     spotify_logging_in: bool,
     google_logging_in: bool,
@@ -176,8 +174,6 @@ impl LuminaApp {
             repeat: false,
             show_queue: false,
             new_playlist_name: String::new(),
-            import_playlist_url: String::new(),
-            importing_playlist: false,
             toast_msg: None,
             spotify_logging_in: false,
             google_logging_in: false,
@@ -201,22 +197,6 @@ impl LuminaApp {
             liked_tracks: self.liked_tracks.clone(),
         };
         let _ = save_library(&lib);
-    }
-
-    fn start_import_spotify_playlist(&mut self) {
-        let url = self.import_playlist_url.trim().to_string();
-        if url.is_empty() {
-            self.set_toast("Paste a Spotify playlist URL first");
-            return;
-        }
-        self.importing_playlist = true;
-        self.set_toast("Importing Spotify playlist (no Premium needed)...");
-
-        let tx = self.event_tx.clone();
-        self.rt.spawn(async move {
-            let res = SpotifyProvider::import_public_playlist(&url).await;
-            let _ = tx.send(AppEvent::SpotifyPublicPlaylistImported(res));
-        });
     }
 
     fn set_toast(&mut self, msg: impl Into<String>) {
@@ -552,30 +532,10 @@ impl LuminaApp {
                 }
                 AppEvent::SpotifyPlaylistsLoaded(Err(err)) => {
                     if err.contains("403") || err.to_lowercase().contains("premium") {
-                        self.set_toast("Spotify Free: use 'Import Spotify URL' in Playlists (No Premium needed!)");
+                        self.set_toast("Spotify requires Premium on the app owner account for API playlists");
                     } else {
                         self.set_toast(format!("Playlists: {err}"));
                     }
-                }
-                AppEvent::SpotifyPublicPlaylistImported(Ok(pl)) => {
-                    self.importing_playlist = false;
-                    self.import_playlist_url.clear();
-                    let name = pl.name.clone();
-                    let count = pl.track_count;
-                    let id = pl.id.clone();
-                    if let Some(existing) = self.playlists.iter_mut().find(|p| p.id == id) {
-                        *existing = pl;
-                    } else {
-                        self.playlists.insert(0, pl);
-                    }
-                    self.selected_playlist_id = Some(id);
-                    self.page = NavPage::Playlists;
-                    self.persist_library();
-                    self.set_toast(format!("Imported '{name}' ({count} songs) — Ready to play!"));
-                }
-                AppEvent::SpotifyPublicPlaylistImported(Err(err)) => {
-                    self.importing_playlist = false;
-                    self.set_toast(err);
                 }
                 AppEvent::SpotifyPlaylistTracksLoaded {
                     playlist_id,
@@ -1662,37 +1622,7 @@ impl LuminaApp {
             });
         });
 
-        ui.add_space(12.0);
-
-        // No-Premium Spotify Playlist URL Importer (works for ANY public Spotify playlist!)
-        show_matte_glass_card(ui, self.theme, 14.0, Margin::symmetric(14.0, 10.0), |ui| {
-            ui.horizontal(|ui| {
-                ui.label(
-                    RichText::new("Import Spotify Playlist")
-                        .font(display_font(12.5))
-                        .color(SPOTIFY_GREEN),
-                );
-                let edit = ui.add_sized(
-                    Vec2::new((ui.available_width() - 230.0).max(160.0), 24.0),
-                    egui::TextEdit::singleline(&mut self.import_playlist_url)
-                        .frame(false)
-                        .hint_text("Paste https://open.spotify.com/playlist/... (No Premium needed)"),
-                );
-                let enter = edit.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
-                let lbl = if self.importing_playlist {
-                    "Importing..."
-                } else {
-                    "Import"
-                };
-                if (subtle_glass_button(ui, lbl, true).clicked() || enter)
-                    && !self.importing_playlist
-                {
-                    self.start_import_spotify_playlist();
-                }
-            });
-        });
-
-        ui.add_space(18.0);
+        ui.add_space(20.0);
         let playlists = self.playlists.clone();
         ui.columns(4, |cols| {
             for (i, pl) in playlists.into_iter().enumerate() {
