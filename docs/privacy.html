@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — Lumina Music</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+    </div>
+
+    <header class="nav">
+      <a class="brand" href="./">
+        <img src="logo.png" alt="Lumina Music Logo" />
+        <span>Lumina Music</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./">Home</a>
+        <a href="https://github.com/luka-gogoladze/lumina-music" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <main class="container legal">
+      <article class="card">
+        <h1>Privacy Policy</h1>
+        <p class="muted">Last updated: December 25, 2026</p>
+
+        <h2>1. Data Collection</h2>
+        <p>
+          Lumina Music is a local-first, open-source desktop application. We do not operate any
+          central servers, analytics, telemetry, or tracking, and we do not collect or sell any
+          personal information.
+        </p>
+
+        <h2>2. Google &amp; Spotify OAuth</h2>
+        <p>
+          When you sign in with Google (<code>youtube.readonly</code>) or Spotify OAuth 2.0 PKCE,
+          authentication happens directly between your device and the provider via your browser and
+          a local loopback callback (<code>127.0.0.1</code>). Read-only tokens are stored strictly
+          on your own machine inside <code>config.json</code>.
+        </p>
+        <p>
+          You can sign out at any time from <strong>Accounts &amp; Appearance</strong> inside the
+          app, or revoke access directly in your Google Account Permissions or Spotify Apps settings.
+        </p>
+
+        <h2>3. Local Library</h2>
+        <p>
+          Created playlists, imported playlists, and favorited tracks are stored locally in
+          <code>library.json</code> on your computer.
+        </p>
+
+        <h2>4. Contact</h2>
+        <p>
+          Questions? Open an issue at
+          <a href="https://github.com/luka-gogoladze/lumina-music/issues" target="_blank" rel="noreferrer">
+            github.com/luka-gogoladze/lumina-music/issues
+          </a>.
+        </p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <span>MIT License · Lumina Music</span>
+      <a href="./">Back to Home</a>
+    </footer>
+  </body>
+</html>

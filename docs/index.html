@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumina Music — Unified Spotify &amp; YouTube Music in Pure Rust</title>
+    <meta
+      name="description"
+      content="Open-source, 100% Pure Rust desktop music player uniting Spotify and YouTube Music with a minimalist dark glassmorphism UI."
+    />
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <header class="nav">
+      <a class="brand" href="./">
+        <img src="logo.png" alt="Lumina Music Logo" />
+        <span>Lumina Music</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://github.com/luka-gogoladze/lumina-music" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <img class="hero-logo" src="logo.png" alt="Lumina Music App Icon" />
+        <div class="eyebrow">Open Source · 100% Pure Rust · Desktop</div>
+        <h1>One player for Spotify &amp; YouTube Music.</h1>
+        <p class="subtitle">
+          A lightweight, minimalist native desktop app crafted in Rust with a dark matte
+          glassmorphism interface, unified search, cross-platform playlists, and local-first privacy.
+        </p>
+        <div class="cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://github.com/luka-gogoladze/lumina-music/releases"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Download
+          </a>
+          <a
+            class="btn btn-glass"
+            href="https://github.com/luka-gogoladze/lumina-music"
+            target="_blank"
+            rel="noreferrer"
+          >
+            View Source on GitHub
+          </a>
+        </div>
+      </section>
+
+      <section id="features" class="features">
+        <article class="card">
+          <h3>100% Pure Rust</h3>
+          <p>Zero Node.js, zero Electron, zero WebView. Built directly on GPU rendering with eframe/egui and tokio.</p>
+        </article>
+        <article class="card">
+          <h3>Dark Matte Glass UI</h3>
+          <p>Frameless rounded window with OS Acrylic blur, Gaussian-blurred ambient aurora, and minimalist floating controls.</p>
+        </article>
+        <article class="card">
+          <h3>Unified Search</h3>
+          <p>Search Spotify and YouTube Music simultaneously. YouTube Music InnerTube search works live with zero API keys.</p>
+        </article>
+        <article class="card">
+          <h3>Cross-Platform Playlists</h3>
+          <p>Sign in with Spotify or Google OAuth 2.0, or import any public Spotify playlist by URL with no Premium required.</p>
+        </article>
+        <article class="card">
+          <h3>Native Audio Engine</h3>
+          <p>Built-in rodio + symphonia audio playback supporting MP3, M4A, AAC, FLAC, OGG, and WAV directly inside the app.</p>
+        </article>
+        <article class="card">
+          <h3>Local-First Privacy</h3>
+          <p>No tracking, no telemetry, no backend servers. Tokens and playlists stay strictly on your own computer.</p>
+        </article>
+      </section>
+
+      <section class="setup card">
+        <h2>Quick Start</h2>
+        <pre><code>git clone https://github.com/luka-gogoladze/lumina-music.git
+cd lumina-music
+cargo run --release</code></pre>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>MIT License · Lumina Music</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://github.com/luka-gogoladze/lumina-music/blob/main/TERMS.md" target="_blank" rel="noreferrer">Terms</a>
+        <a href="https://github.com/luka-gogoladze/lumina-music" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>
